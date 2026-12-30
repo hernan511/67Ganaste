@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡GANASTE WACHÍN!</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(135deg, #087b28, #00d66b, #004d20);
+    overflow: hidden;
+}
+.contenedor {
+    padding: 30px;
+    animation: aparecer 1s ease;
+}
+h1 {
+    font-size: clamp(40px, 10vw, 75px);
+    text-shadow: 4px 4px 10px black;
+}
+.plata {
+    font-size: clamp(55px, 13vw, 100px);
+    font-weight: bold;
+    color: #ffe600;
+    text-shadow: 4px 4px 10px #000;
+}
+.frase {
+    font-size: 28px;
+    font-weight: bold;
+}
+@keyframes aparecer {
+    from {transform: scale(0);}
+    to {transform: scale(1);}
+}
+.confeti {
+    position: absolute;
+    font-size: 35px;
+    animation: caer 4s linear infinite;
+}
+@keyframes caer {
+    from {transform: translateY(-100px) rotate(0deg);}
+    to {transform: translateY(110vh) rotate(720deg);}
+}
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h1>🎉 ¡GANASTE WACHÍN! 🎉</h1>
+    <div class="plata">$150.000</div>
+    <p class="frase">Pefeto caballedo pefeto 🐎</p>
+    <h2>💸 A DISFRUTAR ESA GUITA 💸</h2>
+</div>
+
+<script>
+const emojis = ["💵","💸","🤑","🎉","💰"];
+for(let i=0; i<35; i++){
+    let e = document.createElement("div");
+    e.className = "confeti";
+    e.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.left = Math.random()*100+"%";
+    e.style.animationDelay = Math.random()*4+"s";
+    document.body.appendChild(e);
+}
+</script>
+
+</body>
+</html>
